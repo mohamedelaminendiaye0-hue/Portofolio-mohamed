@@ -252,6 +252,54 @@ h2.title em{font-style:italic;font-weight:400}
 .card.todo .card-status{background:var(--bordeaux);color:var(--creme)}
 .card.todo .card-status i{background:var(--creme)}
 
+/* ============ CARTES VIDÉO ============ */
+.card-poster,.card-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card-video{opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.card.playing .card-video{opacity:1}
+.card[data-case] .card-visual{cursor:pointer}
+.card-play{position:absolute;bottom:1rem;right:1rem;z-index:3;display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(17,17,16,.85);color:var(--creme);padding:.45rem .85rem;border-radius:100px;transition:opacity .3s;pointer-events:none}
+.card-play svg{flex:none}
+.card.playing .card-play{opacity:0}
+button.case-link{background:none;border:none;cursor:pointer;padding:0}
+button.case-link:focus-visible,.card .case-link:focus-visible{outline:2px solid var(--bordeaux);outline-offset:5px;border-radius:2px}
+.card .case-link:hover{color:var(--bordeaux)}
+
+/* ============ MODALE ÉTUDE DE CAS ============ */
+.case-modal{position:fixed;inset:0;z-index:1600}
+.case-modal[hidden]{display:none}
+.cm-backdrop{position:absolute;inset:0;background:rgba(17,17,16,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cm-panel{position:absolute;inset:3vh 0;margin:0 auto;width:min(1060px,94vw);background:var(--creme);color:var(--noir);overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(241,235,221,.15);box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.cm-close{position:sticky;top:1rem;z-index:6;display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:1rem 1rem 0 auto;background:var(--noir);color:var(--creme);border:none;border-radius:50%;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.cm-close:hover{background:var(--lime);color:var(--noir);transform:rotate(90deg)}
+.cm-close:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.cm-scroll{padding:0 clamp(1.4rem,5vw,4rem) 3.5rem}
+.cm-cat{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bordeaux);display:block;padding-right:3rem}
+.cm-title{font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.12;letter-spacing:-.01em;margin:.9rem 0 1rem;padding-right:3rem}
+.cm-context{font-family:var(--mono);font-size:.74rem;line-height:1.7;color:var(--gris);max-width:46rem;margin-bottom:1.2rem}
+.cm-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;background:var(--noir);color:var(--lime);padding:.4rem .9rem;border-radius:100px}
+.cm-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--lime)}
+.cm-video{width:100%;aspect-ratio:16/9;display:block;background:var(--noir);margin:1.8rem 0 0;border:1px solid rgba(17,17,16,.2)}
+.cm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.6rem;margin:2.2rem 0;padding:1.8rem 0;border-top:1px solid rgba(17,17,16,.14);border-bottom:1px solid rgba(17,17,16,.14)}
+.cm-stat .n{font-family:var(--serif);font-weight:300;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.05;color:var(--bordeaux);display:block}
+.cm-stat .l{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);display:block;margin-top:.6rem;line-height:1.7}
+.cm-sec{margin-top:2.2rem}
+.cm-sec h4,.cm-roadmap h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--noir);display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;font-weight:700}
+.cm-sec h4::before,.cm-roadmap h4::before{content:'';width:26px;height:1px;background:var(--bordeaux)}
+.cm-sec p{color:var(--gris);font-size:.95rem;max-width:60rem}
+.cm-sec ul{list-style:none;display:grid;gap:.6rem;max-width:60rem}
+.cm-sec li{color:var(--gris);font-size:.93rem;padding-left:1.3rem;position:relative;line-height:1.6}
+.cm-sec li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--bordeaux)}
+.cm-sec li strong,.cm-sec p strong{color:var(--noir);font-weight:500}
+.cm-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.cm-chips span{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;border:1px solid rgba(17,17,16,.25);color:var(--noir);padding:.4rem .85rem;border-radius:100px}
+.cm-roadmap{margin-top:2.2rem;border-left:2px solid var(--bordeaux);background:rgba(101,23,25,.05);padding:1.4rem 1.6rem}
+.cm-roadmap p{color:var(--gris);font-size:.93rem}
+.cm-note{margin-top:2rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--gris);font-style:italic}
+.cm-contact{margin-top:2.6rem;display:inline-flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;text-decoration:none;background:var(--noir);color:var(--creme);padding:1rem 1.7rem;border-radius:100px;transition:background .3s}
+.cm-contact:hover{background:var(--bordeaux)}
+.cm-contact:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
+@media(max-width:640px){.cm-panel{inset:0;width:100%}.cm-scroll{padding-bottom:2.5rem}}
+
 /* ============ INTERLUDE / MANIFESTE (canvas visible) ============ */
 .interlude{min-height:100vh;background:transparent;color:var(--creme);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .interlude::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 20%,rgba(17,17,16,.5) 100%);pointer-events:none}
@@ -467,6 +515,37 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
 .exp-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem}
 .exp-card li{font-size:.8rem;color:var(--creme);border:1px solid rgba(241,235,221,.2);border-radius:100px;padding:.3rem .8rem}
 @media (max-width:960px){.exp-grid{grid-template-columns:1fr}.exp-card{padding:1.6rem 1.4rem}}
+/* ============ PROJETS : « LA RÉCOLTE », PANNEAUX EMPILÉS ============ */
+.works-grid.harvest{display:flex;flex-direction:column;gap:7vh;perspective:none}
+.harvest .card{position:sticky;top:calc(9vh + var(--i,0)*18px);grid-column:auto!important;margin-top:0!important;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:3rem;align-items:center;padding:2.6rem;min-height:min(76vh,600px);background:var(--noir);color:var(--creme);border:1px solid rgba(241,235,221,.08);border-radius:18px;box-shadow:0 40px 80px -40px rgba(17,17,16,.55);transform-origin:50% 0;transform-style:flat}
+.harvest .card-body{order:-1;padding:0;transform:none;min-width:0}
+.harvest .card-visual{transform:none;aspect-ratio:16/9;border:1px solid rgba(241,235,221,.1);border-radius:10px;max-width:100%}
+.harvest .card-visual .layers{inset:0}
+.harvest .card:hover .card-visual svg{transform:none}
+.harvest .card-play{display:none}
+.harvest .card-idx{display:block;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(2.6rem,4vw,3.6rem);line-height:1;color:var(--lime);margin-bottom:1.4rem}
+.harvest .card-idx i{font-family:var(--sans);font-style:normal;font-size:.95rem;color:var(--gris-clair)}
+.harvest .card-cat{color:var(--lime)}
+.harvest .card h3,.harvest .card:hover h3{color:var(--creme);font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.15;text-wrap:balance}
+.harvest .card p{color:var(--gris-clair);font-size:.95rem}
+.harvest .card .stack{color:var(--gris-clair);font-family:var(--sans);font-size:.85rem;letter-spacing:0}
+.harvest .card .case-link{color:var(--creme);margin-top:1.6rem}
+.harvest .card .case-link:hover{color:var(--lime)}
+.harvest .card .case-link:focus-visible{outline-color:var(--lime)}
+@media (max-width:960px){
+  .works-grid.harvest{gap:2rem}
+  .harvest .card{position:relative;top:auto;grid-template-columns:1fr;gap:1.4rem;padding:1.3rem 1.3rem 1.6rem;min-height:0}
+  .harvest .card-body{order:0}
+  .harvest .card-idx{font-size:2.2rem;margin-bottom:.8rem}
+}
+/* Lien vers un projet en ligne */
+.card-links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:1.6rem}
+.harvest .card .card-links .case-link{margin-top:0}
+.site-link{font-size:.92rem;font-weight:600;color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(200,245,66,.45);padding-bottom:.1rem;transition:border-color .3s}
+.site-link:hover{border-color:var(--lime)}
+.site-link:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.cm-site{display:inline-flex;align-items:center;gap:.4rem;margin-left:.8rem;font-size:.85rem;font-weight:600;color:var(--bordeaux);text-decoration:underline;text-underline-offset:.25em}
+.cm-site:hover{color:var(--noir)}
 </style>
 </head>
 <body>
@@ -700,137 +779,110 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
       <h2 class="title" data-split style="margin-bottom:0">Des idées, des systèmes, <em>des solutions.</em></h2>
       <p class="works-sub" data-fade>Chaque projet commence par une problématique. Mon travail consiste à la comprendre, à concevoir une réponse et à organiser sa réalisation.</p>
     </div>
-    <div class="filters" data-fade role="group" aria-label="Filtrer les projets">
+    <div class="filters" style="display:none" role="group" aria-label="Filtrer les projets">
       <button class="filter-btn active" data-filter="all" data-cursor>Tous les projets</button>
       <button class="filter-btn" data-filter="erp" data-cursor>Digital &amp; ERP</button>
       <button class="filter-btn" data-filter="ai" data-cursor>IA &amp; Agents</button>
-      <button class="filter-btn" data-filter="auto" data-cursor>Automatisation</button>
-      <button class="filter-btn" data-filter="design" data-cursor>Product Design</button>
+      <button class="filter-btn" data-filter="cyber" data-cursor>Cybersécurité</button>
+      <button class="filter-btn" data-filter="data" data-cursor>Data &amp; Pilotage</button>
     </div>
 
-    <div class="works-grid" id="worksGrid">
-      <article class="card" data-cat="erp" data-tilt data-cursor-view>
+    <div class="works-grid harvest" id="worksGrid">
+      <article class="card has-video" data-cat="erp ai" data-case="notarius" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="400" fill="#651719"/>
-              <g stroke="#F1EBDD" stroke-opacity=".55" fill="none">
-                <rect x="80" y="90" width="130" height="70"/><rect x="255" y="60" width="130" height="70"/>
-                <rect x="430" y="110" width="130" height="70"/><rect x="255" y="210" width="130" height="70"/>
-                <rect x="80" y="250" width="130" height="70"/><rect x="430" y="260" width="130" height="70"/>
-                <path d="M210 125h45M385 100v80M385 245h45M210 285h45M320 130v80"/>
-              </g>
-              <circle cx="320" cy="95" r="4" fill="#c8f542"/><circle cx="210" cy="285" r="4" fill="#c8f542"/>
-              <text x="320" y="370" text-anchor="middle" fill="#F1EBDD" fill-opacity=".75" font-family="monospace" font-size="12" letter-spacing="4">COTATION · TRANSIT · FACTURATION</text>
-            </svg>
+            <img class="card-poster" src="portfolio-projets/assets/notarius.jpg" alt="Tableau de bord de Notarius, plateforme pour études notariales" loading="lazy">
+            <video class="card-video" data-src="portfolio-projets/assets/notarius.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+          <span class="card-status"><i></i>POC validé</span>
+          <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
+        </div>
+        <div class="card-body">
+          <span class="card-idx">01<i> / 05</i></span>
+          <span class="card-cat">Digital &amp; ERP · IA &amp; Agents</span>
+          <h3>Notarius — Le hub numérique de l'écosystème notarial</h3>
+          <p>Conception et POC d'une plateforme notariale : archivage IA des registres papier, recherche d'actes par nom en moins de 10 secondes, relances clients en un clic — IA 100 % locale, confidentielle par conception.</p>
+          <p class="stack">Angular · Spring Boot · PostgreSQL · Indra OCR · Qwen</p>
+          <button type="button" class="case-link" data-case="notarius">Lire l'étude de cas <span class="arr">→</span></button>
+        </div>
+      </article>
+
+      <article class="card has-video" data-cat="erp ai" data-case="orbus" data-cursor-view>
+        <div class="card-visual">
+          <div class="layers">
+            <img class="card-poster" src="portfolio-projets/assets/orbus-transit.jpg" alt="Tableau de bord de Transit Suite : dossiers, marge et trésorerie en temps réel" loading="lazy">
+            <video class="card-video" data-src="portfolio-projets/assets/orbus-transit.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           <span class="card-status"><i></i>En production</span>
+          <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
-          <span class="card-cat">Digital &amp; ERP</span>
-          <h3>ERP Transit — Refonte produit</h3>
-          <p>Cadrage et pilotage produit du système de gestion des opérations de transit : workflows de cotation, commandes, facturation et intégrations.</p>
-          <p class="stack">Jira · User Stories · BPMN · Agile/Scrum</p>
-          <a href="#" class="case-link" data-case="ERP Transit">Lire l'étude de cas <span class="arr">→</span></a>
+          <span class="card-idx">02<i> / 05</i></span>
+          <span class="card-cat">Digital &amp; ERP · IA &amp; Agents — Gainde 2000</span>
+          <h3>Transit Suite — La plateforme unique du transitaire</h3>
+          <p>Product Owner en prestation pour Gainde 2000 : un dossier unique, de la cotation à l'encaissement, interconnecté à GAINDE, Orbus Prédédouanement et Orbus Infinity. Assistant IA pour le classement tarifaire et les devis.</p>
+          <p class="stack">Angular · Spring Boot · PostgreSQL · Assistant IA (PIC / TEC)</p>
+          <div class="card-links"><button type="button" class="case-link" data-case="orbus">Lire l'étude de cas <span class="arr">→</span></button><a class="site-link" href="https://transitsuite.gainde2000.sn" target="_blank" rel="noopener">Voir le site en ligne <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
 
-      <article class="card" data-cat="ai" data-tilt data-cursor-view>
+      <article class="card has-video" data-cat="ai data" data-case="gus" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="400" fill="#111110"/>
-              <g stroke="#F1EBDD" stroke-opacity=".5" fill="none">
-                <circle cx="320" cy="200" r="42"/><circle cx="150" cy="110" r="28"/><circle cx="500" cy="110" r="28"/>
-                <circle cx="150" cy="300" r="28"/><circle cx="500" cy="300" r="28"/>
-                <path d="M184 128l98 48M456 128l-98 48M184 282l98-48M456 282l-98-48"/>
-              </g>
-              <circle cx="320" cy="200" r="5" fill="#c8f542"/><circle cx="150" cy="110" r="4" fill="#c8f542"/><circle cx="500" cy="300" r="4" fill="#c8f542"/>
-              <text x="320" y="376" text-anchor="middle" fill="#F1EBDD" fill-opacity=".75" font-family="monospace" font-size="12" letter-spacing="4">RAG · AGENTS · ORCHESTRATION</text>
-            </svg>
+            <img class="card-poster" src="portfolio-projets/assets/helpdesk-gus.jpg" alt="Tableau de bord KPI de Helpdesk GUS, assistant IA du support" loading="lazy">
+            <video class="card-video" data-src="portfolio-projets/assets/helpdesk-gus.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
-          <span class="card-status"><i></i>Prototype fonctionnel</span>
+          <span class="card-status"><i></i>En production</span>
+          <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
-          <span class="card-cat">IA &amp; Agents</span>
-          <h3>Système multi-agents — Assistant métier</h3>
-          <p>Conception et prototypage d'une architecture multi-agents : agents spécialisés, orchestration LangGraph, intégration de LLM et validation de POC.</p>
-          <p class="stack">Python · LangChain · LangGraph · RAG</p>
-          <a href="#" class="case-link" data-case="Multi-agents">Lire l'étude de cas <span class="arr">→</span></a>
+          <span class="card-idx">03<i> / 05</i></span>
+          <span class="card-cat">IA &amp; Agents · Data &amp; Pilotage</span>
+          <h3>Helpdesk GUS — L'assistant IA qui n'invente rien</h3>
+          <p>Conçu et réalisé en solo pour le Guichet Unique et Services : RAG hybride validé par 118 tests, parcours client WhatsApp et Telegram, tickets Odoo complets et tableau de bord de pilotage de la qualité.</p>
+          <p class="stack">Python · BM25 · BGE-M3 · Qwen · Twilio · Odoo</p>
+          <button type="button" class="case-link" data-case="gus">Lire l'étude de cas <span class="arr">→</span></button>
         </div>
       </article>
 
-      <article class="card" data-cat="auto" data-tilt data-cursor-view>
+      <article class="card has-video" data-cat="cyber ai" data-case="cyber" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="400" fill="#4d1012"/>
-              <g stroke="#F1EBDD" stroke-opacity=".55" fill="none">
-                <path d="M60 200h90"/><circle cx="190" cy="200" r="34"/><path d="M224 200h70"/>
-                <rect x="294" y="170" width="80" height="60"/><path d="M374 200h70"/>
-                <circle cx="480" cy="200" r="34"/><path d="M514 200h66"/>
-              </g>
-              <path d="M158 200h-40" stroke="#c8f542" stroke-width="2"/><path d="M560 200h-40" stroke="#c8f542" stroke-width="2"/>
-              <circle cx="190" cy="200" r="4" fill="#c8f542"/><circle cx="480" cy="200" r="4" fill="#c8f542"/>
-              <text x="320" y="376" text-anchor="middle" fill="#F1EBDD" fill-opacity=".75" font-family="monospace" font-size="12" letter-spacing="4">TRIGGER · WORKFLOW · ACTION</text>
-            </svg>
+            <img class="card-poster" src="portfolio-projets/assets/cybersecurite.jpg" alt="Architecture multi-agents LangGraph de la plateforme d'audit de sécurité" loading="lazy">
+            <video class="card-video" data-src="portfolio-projets/assets/cybersecurite-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
-          <span class="card-status"><i></i>POC opérationnel</span>
+          <span class="card-status"><i></i>Utilisé en interne</span>
+          <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
-          <span class="card-cat">Automatisation</span>
-          <h3>Workflows automatisés — IA &amp; infra</h3>
-          <p>Expérimentation de pipelines automatisés : orchestration n8n, déploiement de modèles sur RunPod avec vLLM, chaînages d'outils et supervision LangSmith.</p>
-          <p class="stack">n8n · RunPod · vLLM · LangSmith</p>
-          <a href="#" class="case-link" data-case="Automatisation">Lire l'étude de cas <span class="arr">→</span></a>
+          <span class="card-idx">04<i> / 05</i></span>
+          <span class="card-cat">Cybersécurité · IA &amp; Agents</span>
+          <h3>Agents IA autonomes pour l'audit de sécurité</h3>
+          <p>Quatre agents spécialisés orchestrés par LangGraph, de la cartographie à la confirmation des failles. Autonome, mais toujours sous contrôle : exécuteur déterministe, plan scellé cryptographiquement et validation humaine.</p>
+          <p class="stack">Python · LangGraph · FastAPI · Docker · LLM par agent</p>
+          <button type="button" class="case-link" data-case="cyber">Lire l'étude de cas <span class="arr">→</span></button>
         </div>
       </article>
 
-      <article class="card" data-cat="design" data-tilt data-cursor-view>
+      <article class="card has-video" data-cat="erp ai" data-case="senova" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="400" fill="#F1EBDD"/>
-              <g stroke="#111110" stroke-opacity=".6" fill="none">
-                <rect x="120" y="70" width="400" height="260"/><line x1="120" y1="110" x2="520" y2="110"/>
-                <rect x="145" y="135" width="150" height="90"/><rect x="315" y="135" width="180" height="14"/>
-                <rect x="315" y="162" width="140" height="10"/><rect x="315" y="184" width="160" height="10"/>
-                <rect x="145" y="250" width="120" height="34"/><rect x="285" y="250" width="120" height="34"/>
-              </g>
-              <rect x="145" y="250" width="120" height="34" fill="#651719"/>
-              <circle cx="320" cy="90" r="4" fill="#651719"/>
-              <text x="320" y="370" text-anchor="middle" fill="#111110" fill-opacity=".75" font-family="monospace" font-size="12" letter-spacing="4">WIREFRAME · PROTOTYPE · TEST</text>
-            </svg>
+            <img class="card-poster" src="portfolio-projets/assets/senova.jpg" alt="Massamba, l'assistant comptable IA de Senova 360 : relevé analysé et rapprochement validé" loading="lazy">
+            <video class="card-video" data-src="portfolio-projets/assets/senova-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
-          <span class="card-status"><i></i>Prototype fonctionnel</span>
+          <span class="card-status"><i></i>Préproduction</span>
+          <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
-          <span class="card-cat">Product Design</span>
-          <h3>Prototypes d'applications métier</h3>
-          <p>Conception de prototypes d'interfaces et d'applications métier testables, du besoin utilisateur à une solution fonctionnelle.</p>
-          <p class="stack">Figma · Prototypage · User Flows</p>
-          <a href="#" class="case-link" data-case="Prototypage">Lire l'étude de cas <span class="arr">→</span></a>
+          <span class="card-idx">05<i> / 05</i></span>
+          <span class="card-cat">SaaS B2B · ERP &amp; Finance · IA &amp; Agents</span>
+          <h3>Senova 360 — L'ERP SaaS multi-entités pour l'Afrique de l'Ouest et centrale</h3>
+          <p>Chef de projet produit (3 développeurs + 1 ingénieur cybersécurité) : chaque document génère son écriture SYSCOHADA, assistants IA Massamba (comptable) et Ibrahima (stock, en français et wolof), isolation multi-tenant prouvée par plus de 2 000 tests.</p>
+          <p class="stack">Java · Spring Boot · PostgreSQL (RLS) · Angular · OCR + LLM</p>
+          <button type="button" class="case-link" data-case="senova">Lire l'étude de cas <span class="arr">→</span></button>
         </div>
       </article>
 
-      <article class="card todo" data-cat="ai auto" data-tilt>
-        <div class="card-visual">
-          <div class="layers">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="400" fill="#111110"/>
-              <g stroke="#F1EBDD" stroke-opacity=".18" fill="none" stroke-dasharray="6 8"><rect x="120" y="80" width="400" height="240"/></g>
-              <text x="320" y="205" text-anchor="middle" fill="#F1EBDD" fill-opacity=".75" font-family="monospace" font-size="14" letter-spacing="6">PROJET À VENIR</text>
-            </svg>
-          </div>
-          <span class="card-status"><i></i>À documenter</span>
-        </div>
-        <div class="card-body">
-          <span class="card-cat">IA &amp; Agents / Automatisation</span>
-          <h3>Emplacement réservé</h3>
-          <p>Ce projet sera documenté après validation : captures, architecture, résultats de tests et étude de cas détaillée.</p>
-          <a href="#contact" class="case-link">En savoir plus <span class="arr">→</span></a>
-        </div>
-      </article>
     </div>
   </div>
 </section>
@@ -927,6 +979,18 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
   </div>
 </footer>
 
+<!-- ================= MODALE ÉTUDE DE CAS ================= -->
+<div class="case-modal" id="caseModal" hidden>
+  <div class="cm-backdrop" data-cm-close></div>
+  <div class="cm-panel" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <button type="button" class="cm-close" data-cm-close aria-label="Fermer l’étude de cas">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="cm-scroll" id="cmScroll"></div>
+  </div>
+</div>
+
+
 <script>
 /*
   Surface corticale anatomique FreeSurfer fsaverage5, distribuée par Nilearn.
@@ -946,8 +1010,8 @@ window.BRAIN_ANATOMY = Object.freeze({
    CONFIG — renseignez vos URLs ici
 ========================================================= */
 const FORMSPREE_ENDPOINT = ''; // ex: 'https://formspree.io/f/xxxxxxx'
-const LINKEDIN_URL = '';       // ex: 'https://www.linkedin.com/in/...'
-const GITHUB_URL  = '';        // ex: 'https://github.com/...'
+const LINKEDIN_URL = 'https://www.linkedin.com/in/mohamed-el-amine-ndiaye/';
+const GITHUB_URL  = 'https://github.com/mohamedelaminendiaye0-hue';
 const CV_URL = '';             // ex: 'cv-mohamed-ndiaye.pdf'
 
 if (LINKEDIN_URL) { const l=document.getElementById('liLink'); l.href=LINKEDIN_URL; l.querySelector('.v').textContent=LINKEDIN_URL.replace('https://',''); }
@@ -1024,7 +1088,8 @@ function dismissPreloader(instant) {
   introHero();
 }
 
-if (HAS_GSAP && !REDUCED) {
+// Ouverture uniquement en arrivant en haut de page (pas via un lien vers une section)
+if (HAS_GSAP && !REDUCED && !location.hash) {
   GROW.g = 0;
   const q = sel => preloader.querySelector(sel);
   const PHRASE = 'Chef de projet IA & digital — Paris';
@@ -1214,12 +1279,256 @@ if (FINE && HAS_GSAP && !REDUCED) {
   });
 }
 
-document.querySelectorAll('.case-link[data-case]').forEach(a => {
-  a.addEventListener('click', e => {
+/* =========================================================
+   ÉTUDES DE CAS — contenu détaillé
+========================================================= */
+const CASES = {
+  notarius: {
+    cat: 'Digital & ERP · IA & Agents',
+    title: 'Notarius — Le hub numérique de l’écosystème notarial',
+    status: 'POC validé — socle de développement',
+    context: 'Conception produit et réalisation du POC · Volet IA pris en charge de bout en bout · Sénégal',
+    video: 'portfolio-projets/assets/notarius.mp4', poster: 'portfolio-projets/assets/notarius.jpg',
+    stats: [['&lt; 10 s', 'Pour retrouver un acte — contre 20 à 40 min'], ['1 clic', 'Pour relancer un client, par e-mail ou WhatsApp'], ['100 % local', 'OCR et IA hébergés dans l’étude']],
+    problem: 'Au Sénégal, les études notariales fonctionnent encore entre papier, Excel et WhatsApp, sans canal commun avec leurs clients, les banques et les administrations. Des décennies d’archives dorment dans des cartons, accessibles seulement si l’on connaît le mois et l’année de l’acte.',
+    actions: [
+      '<strong>Conception de Notarius et réalisation du POC</strong>, qui a validé la vision produit et servi de socle à l’équipe de développement de la plateforme.',
+      '<strong>Pipeline IA d’archivage électronique</strong> : les registres papier scannés deviennent un fonds numérique interrogeable par nom de propriétaire — Indra OCR pour l’extraction du texte, Qwen pour identifier le propriétaire, la nature de l’acte et sa date, indexation dans PostgreSQL.',
+      '<strong>Confidentialité par conception</strong> : tout est open source et exécuté en local, aucun document ne quitte l’étude — dans le respect du secret professionnel.',
+      '<strong>Pilotage en temps réel</strong> : chiffre d’affaires attendu, charge par collaborateur, délais de traitement.',
+      '<strong>Relation client fluidifiée</strong> : dépôt des pièces par lien sécurisé, convocations accompagnées de la liste des documents à apporter.'
+    ],
+    results: [
+      '<strong>Archives : de 20–40 minutes à moins de 10 secondes.</strong> Un nom suffit pour retrouver un acte, son année et son carton.',
+      '<strong>Relances clients : de plusieurs minutes à un clic</strong>, par e-mail ou WhatsApp, sans appel ni numéro à chercher.',
+      'Un pilotage en temps réel de l’activité et de la charge de l’étude.',
+      'Une relation client modernisée, sans déplacement inutile.'
+    ],
+    roadmap: '<strong>Phase 2 :</strong> interconnexion avec Gainde 2000 pour initier les démarches directement depuis Notarius et signer électroniquement les actes.',
+    stack: ['Angular', 'Spring Boot', 'PostgreSQL', 'Indra OCR', 'Qwen', 'IA 100 % locale', 'API Gainde 2000 (phase 2)']
+  },
+  orbus: {
+    cat: 'Digital & ERP · IA & Agents',
+    title: 'Transit Suite — La plateforme unique du transitaire',
+    site: 'https://transitsuite.gainde2000.sn',
+    status: 'En production',
+    context: 'Product Owner en prestation pour Gainde 2000, opérateur du guichet unique du commerce extérieur sénégalais · Spécifications fonctionnelles, vision produit et POC',
+    video: 'portfolio-projets/assets/orbus-transit.mp4', poster: 'portfolio-projets/assets/orbus-transit.jpg',
+    stats: [['3 → 1', 'Une seule plateforme au lieu de trois systèmes'], ['1 clic', 'Devis envoyé et validé par le client, sans compte'], ['48 h', 'Alerte avant l’arrivée d’un navire sans BAE']],
+    problem: 'Un transitaire jongle entre plusieurs systèmes pour un seul dossier : GAINDE pour la douane, Orbus Prédédouanement pour la liasse documentaire, Orbus Infinity pour l’enlèvement. Autour, les cotations se font sur Excel, les échanges clients sur WhatsApp, la facturation et la trésorerie sur papier. Le projet, initialement présenté comme un CRM pour transitaires, a été <strong>réorienté après une réétude du besoin terrain</strong> : le besoin primaire n’était pas un CRM, mais une plateforme unifiée pour piloter les dossiers.',
+    actions: [
+      '<strong>Product Owner</strong> : rencontre des clients finaux (maisons de transit, agents de déclaration, comptables), rédaction des spécifications fonctionnelles et pilotage de la vision produit.',
+      '<strong>POC</strong> : conception et réalisation, validant la vision et servant de socle au développement de la plateforme.',
+      '<strong>Un dossier unique de la cotation à l’encaissement</strong> : liaison à Orbus Prédédouanement (paiement vérifié, liasse documentaire reçue), brouillon de déclaration prêt pour GAINDE, dépôt du brouillon d’enlèvement et récupération du BAE sur Orbus Infinity, planification du transport jusqu’à la livraison.',
+      '<strong>Trésorerie intégrée</strong> : encaissements, décaissements avec justificatifs et solde suivis depuis les dossiers, interconnexion prévue avec les logiciels comptables.',
+      '<strong>Assistant IA</strong> : recherche des positions tarifaires au PIC, simulation des droits et taxes du TEC et création de la cotation.',
+      '<strong>Architecture ports et adaptateurs</strong> : chaque système externe se branche sans toucher au métier.'
+    ],
+    results: [
+      '<strong>Un seul point d’entrée</strong> : prédédouanement, douane, enlèvement et transport pilotés depuis le même dossier, sans ressaisie.',
+      '<strong>Cotations validées en un clic</strong> : le devis part par WhatsApp ou e-mail, le client accepte par lien sécurisé sans créer de compte — et la cotation validée ouvre directement le dossier.',
+      '<strong>Déclaration accélérée</strong> : brouillon pré-rempli pour GAINDE, rubriques manquantes signalées, droits et taxes estimés.',
+      '<strong>BAE suivi sans aller-retour</strong>, avec alerte 48 h avant l’arrivée d’un navire sans BAE.',
+      '<strong>Finance maîtrisée</strong> : débours, honoraires, marge et trésorerie en temps réel ; factures groupées payées en tranches, impayés détectés automatiquement, relances en un clic.',
+      '<strong>Équipes organisées et sécurisées</strong> : droits par procédure, déconnexion après inactivité conforme à PCI DSS, OWASP et NIST.'
+    ],
+    stack: ['Angular', 'Spring Boot', 'PostgreSQL', 'Orbus Prédédouanement', 'Orbus Infinity', 'GAINDE', 'Assistant IA — PIC / TEC', 'Ports & adaptateurs']
+  },
+  gus: {
+    cat: 'IA & Agents · Data & Pilotage',
+    title: 'Helpdesk GUS — L’assistant IA du Guichet Unique et Services',
+    status: 'En production — conçu et réalisé en solo',
+    context: 'Product Owner et réalisation en solo · Helpdesk du Guichet Unique et Services du Sénégal (GUS), support des utilisateurs d’Orbus Infinity',
+    video: 'portfolio-projets/assets/helpdesk-gus.mp4', poster: 'portfolio-projets/assets/helpdesk-gus.jpg',
+    stats: [['24 / 7', 'Support de premier niveau, sur WhatsApp et Telegram'], ['118', 'Questions de test — une porte qualité bloque la mise en prod'], ['0', 'Réponse inventée : chaque réponse vient d’une fiche validée']],
+    problem: 'Le Helpdesk reçoit chaque jour les mêmes questions : BAD bloqué, quitus introuvable, paiement non visible, accès perdu. Chaque demande est lue, triée et recopiée à la main dans un ticket ; pour les cas Backoffice, il faut relancer le client pour obtenir la bonne pièce. Et l’équipe ne sait ni quelles questions reviennent le plus, ni quand la charge monte, ni quelles réponses ne satisfont pas les clients.',
+    actions: [
+      '<strong>Recueil des besoins, conception et développement de toute la chaîne en solo</strong> : transformation de la base de connaissance Excel (52 fiches) en corpus exploitable, règles de réponse, RAG, canaux WhatsApp et Telegram, tableau de bord.',
+      '<strong>RAG piloté par les tests</strong> : 118 questions avec fiche et comportement attendus ; la porte qualité exige zéro réponse hors base, la bonne fiche dans les 3 premières au moins 9 fois sur 10, et le bon comportement au moins 85 fois sur 100.',
+      '<strong>Recherche hybride</strong> : mots-clés (BM25 avec synonymes métier : BAD, BL, BAE, TC…) et sens (BGE-M3), fusion RRF et reranker.',
+      '<strong>Le comportement est décidé par le code, jamais par le modèle</strong> : répondre, demander la pièce puis escalader, escalader, ou refuser et ouvrir un ticket. Le LLM (Qwen 3.5) ne fait que reformuler un message validé, avec garde-fous.',
+      '<strong>Parcours client complet sur WhatsApp et Telegram</strong> : identification par code PPM, consultation d’un BAD ou d’un dossier, réception des pièces jointes, collecte des coordonnées, création du ticket E-SUPPORT dans Odoo avec l’historique complet.',
+      '<strong>Sécurité et confidentialité</strong> : détection des questions suspectes (manipulation de l’IA, données bancaires, rafales, propos agressifs), données sensibles masquées, clients pseudonymisés, modèles open source hébergés en interne.'
+    ],
+    results: [
+      '<strong>Un premier niveau de support disponible 24 h/24</strong>, sur les canaux que les clients utilisent déjà.',
+      '<strong>Des tickets complets dès leur création</strong> : bonne équipe, bonne pièce jointe, coordonnées et conversation entière — plus de ressaisie ni d’aller-retour.',
+      '<strong>Zéro réponse inventée</strong> ; toute question hors base est transmise à un agent.',
+      '<strong>Un tableau de bord qui pilote qualité et charge</strong> : satisfaction, tickets par équipe, clients revenus sous 48 h, alertes, pics anormaux sur une fiche (incidents détectés en quelques heures), heures de pointe, exports Excel.',
+      '<strong>Amélioration continue mesurée</strong> : les corrections des agents rejoignent le jeu de test, et chaque évolution est mesurée avant déploiement.'
+    ],
+    stack: ['Python', 'BM25 (rank-bm25)', 'BGE-M3', 'bge-reranker-v2-m3', 'Qwen 3.5', 'WhatsApp — Twilio', 'Telegram', 'Angular', 'Spring Boot', 'Spring Security', 'Odoo Helpdesk', 'API Orbus Infinity']
+  },
+  cyber: {
+    cat: 'Cybersécurité · IA & Agents',
+    title: 'Plateforme d’agents IA autonomes pour l’audit de sécurité',
+    status: 'Solution fonctionnelle — utilisée en interne',
+    context: 'Conception de bout en bout : architecture, développement et mise en service · En binôme avec un ingénieur en cybersécurité (spécifications fonctionnelles)',
+    video: 'portfolio-projets/assets/cybersecurite.mp4', poster: 'portfolio-projets/assets/cybersecurite.jpg',
+    stats: [['4 + 1', 'Quatre agents spécialisés orchestrés par un superviseur LangGraph'], ['0', 'Commande générée par l’IA exécutée'], ['100 %', 'Décisions traçables, conclusions vérifiables jusqu’à la preuve']],
+    problem: 'Auditer la sécurité d’une application demande des heures de travail manuel dans des outils séparés : cartographier la cible, identifier ses technologies, les rapprocher des vulnérabilités connues, prioriser, vérifier sans abîmer le système. Confier ce travail à l’IA ajoute une exigence : des agents autonomes doivent <strong>rester dans le cadre autorisé, résister aux tentatives de manipulation et produire des conclusions vérifiables</strong>.',
+    actions: [
+      '<strong>Architecture multi-agents LangGraph</strong> : un superviseur orchestre une mission partagée entre quatre agents — Observer (cartographie, chaque constat appuyé par une preuve), Reasoner corrélation (technologies ↔ vulnérabilités, tri par raisonnement LLM), Reasoner planificateur (plan borné et scellé), Actor (confirmation sans exploitation).',
+      '<strong>L’IA propose et conteste, seul un exécuteur déterministe agit</strong> : uniquement des sondes non destructives d’un catalogue fermé.',
+      '<strong>Un LLM par agent, sélectionné par benchmark</strong>, sur un cœur déterministe ; fournisseurs interchangeables, cloud ou local.',
+      '<strong>Sécurité dès la conception</strong> : refus par défaut, autorisation de la cible vérifiée à chaque étape (périmètre, niveau d’intrusion, expiration), plan protégé par empreinte cryptographique, preuve d’autorisation avant tout test intrusif, validation humaine avant chaque campagne active.',
+      '<strong>Défense contre l’injection de prompt</strong>, arrêt immédiat à la moindre anomalie, traçabilité complète des décisions.',
+      '<strong>Plateforme de pilotage SOC</strong> : lancement des agents, suivi de leur santé en temps réel, vue des risques cible par cible.'
+    ],
+    results: [
+      '<strong>Solution fonctionnelle</strong>, utilisée en interne pour les tests de sécurité des solutions de l’entreprise.',
+      '<strong>L’audit s’enchaîne de bout en bout</strong> : reconnaissance, corrélation, plan de remédiation, confirmation des failles — sans ressaisie entre les outils.',
+      '<strong>Priorisation immédiate</strong> : les vulnérabilités réellement exploitées remontent en tête, chaque recommandation est justifiée, avec ses limites.',
+      '<strong>Une IA autonome mais encadrée</strong> : aucune action hors périmètre, aucun test intrusif sans validation humaine, aucune commande générée par l’IA exécutée.',
+      '<strong>Vision opérationnelle en temps réel</strong> : risque par cible, nouveautés depuis la dernière visite, état de chaque agent sur un seul tableau de bord.'
+    ],
+    stack: ['LangGraph', 'IA agentique', 'LLM par agent — benchmark', 'Python', 'FastAPI', 'Docker', 'Humain dans la boucle', 'Anti-injection de prompt'],
+    note: 'Projet confidentiel : les détails d’implémentation ne sont pas communiqués. Démonstration réalisée sur données de test.'
+  },
+  senova: {
+    cat: 'SaaS B2B · ERP & Finance · Gestion de produit',
+    title: 'Senova 360 — ERP SaaS multi-entités pour l’Afrique de l’Ouest et centrale',
+    status: 'Préproduction',
+    context: 'Chef de projet produit, à la tête d’une équipe de 3 développeurs et d’un ingénieur en cybersécurité : cadrage, spécifications fonctionnelles, priorisation des lots, arbitrages d’architecture et validation de chaque livraison · Marketing et commercial portés en entier',
+    video: 'portfolio-projets/assets/senova.mp4', poster: 'portfolio-projets/assets/senova.jpg',
+    stats: [['3 offres', 'Entreprises, groupes et cabinets sur une même plateforme'], ['2 000+', 'Tests automatisés qui prouvent l’isolation des données'], ['14 pays', 'Zone franc CFA — UEMOA et CEMAC, SYSCOHADA natif']],
+    problem: 'Dans la zone franc CFA, les entreprises tiennent leur activité et leur comptabilité dans des outils séparés : tableurs, logiciels comptables anciens, pièces envoyées par WhatsApp. La comptabilité arrive après coup, ressaisie à la main, et rarement conforme au SYSCOHADA du premier coup. Les groupes ne voient pas leurs filiales ensemble, les cabinets jonglent entre des dizaines de dossiers, et le secteur public suit ses budgets sur papier. Un SaaS qui réunit ces trois publics ajoute une exigence forte : <strong>les données comptables et de paie de chaque client doivent rester strictement isolées</strong>, sans jamais compromettre la vue groupe ou le travail du cabinet.',
+    actions: [
+      '<strong>Un ERP, pas seulement une comptabilité</strong> : chaque document opérationnel (facture, réception, bulletin de paie, encaissement Mobile Money) génère automatiquement son écriture SYSCOHADA. Le comptable décide et valide, la plateforme calcule, contrôle et trace.',
+      '<strong>Trois offres sur une même plateforme</strong> : Senova 360 pour les entreprises (ventes, achats, stocks, RH, finance, actifs), Senova Groupe pour les directions financières (détentions, intercompagnies, consolidation), Senova Expert pour les cabinets comptables — plus une déclinaison secteur public.',
+      '<strong>Architecture multi-tenant pensée pour durer</strong> : une entité juridique par espace isolé ; groupes et cabinets modélisés comme des relations entre entités — consolidation, mandat ou cession de filiale sans jamais déplacer de données ni affaiblir l’isolation.',
+      '<strong>Sécurité dès la conception</strong> : isolation au niveau de la base (Row Level Security), refus par défaut, isolation prouvée par des tests exécutés avec les droits réels, aucun secret renvoyé par l’API, sessions à jetons rotatifs avec détection de rejeu et double authentification, accès support soumis au consentement du client, journal d’audit en ajout seul.',
+      '<strong>Assistants IA</strong> : Massamba, l’assistant comptable (OCR des factures + LLM pour la saisie, validation par le comptable, rapprochement bancaire dès le chargement du relevé) et Ibrahima, l’agent de stock qui comprend le français, le wolof et le wolof urbain sur l’app mobile.',
+      '<strong>Adaptation au terrain</strong> : 14 pays UEMOA et CEMAC, SYSCOHADA révisé, Mobile Money (Wave, Orange Money, MTN), dépôt de pièces par WhatsApp, barèmes fiscaux et sociaux paramétrables par pays.',
+      '<strong>Marketing et commercial</strong> : positionnement et proposition de valeur par public, architecture des offres et de la tarification (forfait de modules, devis groupes, abonnement + prix par dossier cabinets), site vitrine à parcours par public, formulaires de devis qualifiants et liste d’attente pour l’offre cabinet.'
+    ],
+    results: [
+      '<strong>Plateforme en préproduction</strong>, avec un socle de sécurité et d’isolation validé avant l’arrivée des premiers clients.',
+      '<strong>Une seule plateforme pour trois marchés</strong> : la même base technique sert l’entreprise, le groupe et le cabinet — le coût de chaque nouvelle offre diminue.',
+      '<strong>Une isolation démontrée, pas seulement affirmée</strong> : plus de 2 000 tests automatisés, dont plusieurs centaines d’intégration, contrôlent en continu qu’aucun client ne peut lire les données d’un autre.',
+      '<strong>Une conformité locale intégrée</strong> : SYSCOHADA, fiscalité par pays et Mobile Money sont natifs, pas des ajouts.',
+      '<strong>Une offre prête à être vendue</strong> : positionnement, offres et tarification définis en même temps que le produit.'
+    ],
+    roadmap: '<strong>V2 des assistants IA :</strong> ajout du TTS et du STT, et dialogue en wolof écrit en caractères arabes — pour commercialiser une version lite de gestion de stock dans l’application mobile.',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL — Row Level Security', 'Flyway', 'Angular', 'TypeScript', 'Testcontainers', 'OCR + LLM', 'Mobile Money', 'Bot Telegram', 'Emails transactionnels'],
+    note: 'Projet confidentiel : les détails d’implémentation ne sont pas communiqués. Démonstration réalisée sur données d’exemple.'
+  }
+};
+
+/* =========================================================
+   MODALE ÉTUDE DE CAS
+========================================================= */
+const caseModal = document.getElementById('caseModal');
+const cmScroll = document.getElementById('cmScroll');
+let cmLastTrigger = null;
+
+function buildCase(c) {
+  return `
+    <span class="cm-cat">${c.cat}</span>
+    <h3 class="cm-title" id="cmTitle">${c.title}</h3>
+    ${c.context ? `<p class="cm-context">${c.context}</p>` : ''}
+    <span class="cm-badge">${c.status}</span>
+    ${c.site ? `<a class="cm-site" href="${c.site}" target="_blank" rel="noopener">Voir le site en ligne <span aria-hidden="true">↗</span></a>` : ''}
+    ${c.video ? `<video class="cm-video" src="${c.video}" ${c.poster ? `poster="${c.poster}"` : ''} controls autoplay muted playsinline preload="metadata"></video>` : ''}
+    ${c.stats ? `<div class="cm-stats">${c.stats.map(s => `<div class="cm-stat"><span class="n">${s[0]}</span><span class="l">${s[1]}</span></div>`).join('')}</div>` : ''}
+    <div class="cm-sec"><h4>Le problème</h4><p>${c.problem}</p></div>
+    ${c.actions && c.actions.length ? `<div class="cm-sec"><h4>Ce que j’ai fait</h4><ul>${c.actions.map(a => `<li>${a}</li>`).join('')}</ul></div>` : ''}
+    ${c.results && c.results.length ? `<div class="cm-sec"><h4>Résultats &amp; impact</h4><ul>${c.results.map(r => `<li>${r}</li>`).join('')}</ul></div>` : ''}
+    ${c.roadmap ? `<div class="cm-roadmap"><h4>Feuille de route</h4><p>${c.roadmap}</p></div>` : ''}
+    <div class="cm-sec"><h4>Stack</h4><div class="cm-chips">${c.stack.map(s => `<span>${s}</span>`).join('')}</div></div>
+    ${c.note ? `<p class="cm-note">${c.note}</p>` : ''}
+    <a href="#contact" class="cm-contact cm-goto-contact">Un projet similaire ? Échangeons <span class="arr">→</span></a>`;
+}
+
+function openCase(id, trigger) {
+  const c = CASES[id];
+  if (!c) return;
+  cmLastTrigger = trigger || null;
+  cmScroll.innerHTML = buildCase(c);
+  document.querySelectorAll('.card-video').forEach(v => v.pause());
+  document.querySelectorAll('.card.playing').forEach(c => c.classList.remove('playing'));
+  caseModal.hidden = false;
+  caseModal.querySelector('.cm-panel').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  if (lenis) lenis.stop();
+  if (HAS_GSAP && !REDUCED) {
+    gsap.fromTo('.cm-backdrop', { autoAlpha: 0 }, { autoAlpha: 1, duration: .3 });
+    gsap.fromTo('.cm-panel', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power3.out' });
+  }
+  caseModal.querySelector('.cm-close').focus();
+  const v = cmScroll.querySelector('video');
+  if (v) v.play().catch(() => {});
+}
+
+function closeCase() {
+  if (caseModal.hidden) return;
+  const v = cmScroll.querySelector('video');
+  if (v) v.pause();
+  const done = () => {
+    caseModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lenis) lenis.start();
+    if (cmLastTrigger && cmLastTrigger.focus) cmLastTrigger.focus({ preventScroll: true });
+  };
+  if (HAS_GSAP && !REDUCED) {
+    gsap.to('.cm-panel', { autoAlpha: 0, y: 24, duration: .28, ease: 'power2.in' });
+    gsap.to('.cm-backdrop', { autoAlpha: 0, duration: .28, onComplete: done });
+  } else done();
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-cm-close]')) { closeCase(); return; }
+  const cta = e.target.closest('.cm-goto-contact');
+  if (cta) {
     e.preventDefault();
-    a.innerHTML = `Étude de cas « ${a.dataset.case} » — détail à venir <span class="arr">↗</span>`;
-  });
+    closeCase();
+    setTimeout(() => {
+      if (lenis) lenis.scrollTo('#contact');
+      else document.getElementById('contact').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+    }, 320);
+    return;
+  }
+  const link = e.target.closest('.case-link[data-case]');
+  if (link) { e.preventDefault(); openCase(link.dataset.case, link); return; }
+  const visual = e.target.closest('.card[data-case] .card-visual');
+  if (visual) openCase(visual.closest('.card').dataset.case, visual);
 });
+
+document.addEventListener('keydown', (e) => {
+  if (caseModal.hidden) return;
+  if (e.key === 'Escape') { closeCase(); return; }
+  if (e.key === 'Tab') {
+    const focusables = caseModal.querySelectorAll('button, a[href], video[controls]');
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ---------- Vidéo en boucle au survol des cartes ---------- */
+if (FINE && !REDUCED && !document.querySelector('.works-grid.harvest')) {
+  document.querySelectorAll('.card.has-video').forEach(card => {
+    const v = card.querySelector('.card-video');
+    card.addEventListener('pointerenter', () => {
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+      card.classList.add('playing');
+    });
+    card.addEventListener('pointerleave', () => { v.pause(); card.classList.remove('playing'); });
+  });
+}
+const cmVideoIO = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) {
+    const v = en.target.querySelector('.card-video');
+    if (v) { v.pause(); en.target.classList.remove('playing'); }
+  }
+}), { threshold: 0 });
+document.querySelectorAll('.card.has-video').forEach(c => cmVideoIO.observe(c));
+filterBtns.forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.card-video').forEach(v => v.pause());
+  document.querySelectorAll('.card.playing').forEach(c => c.classList.remove('playing'));
+}));
 
 /* =========================================================
    MÉTHODE — scroll horizontal épinglé (desktop)
@@ -1819,6 +2128,38 @@ document.getElementById('toTop').addEventListener('click', () => {
         c.style.transform=`translateY(-6px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg)`;});
       c.addEventListener('pointerleave',()=>{c.style.transform='';});
     });
+  }
+})();
+</script>
+<script>
+/* « La récolte » : le panneau au premier plan lit sa démo, ceux du dessous reculent */
+(function(){
+  const grid = document.querySelector('.works-grid.harvest'); if (!grid) return;
+  const cards = [...grid.querySelectorAll('.card')];
+  cards.forEach((c,i) => c.style.setProperty('--i', i));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  const play = (c,on) => {
+    const v = c.querySelector('.card-video'); if (!v) return;
+    if (on){ if (!v.src) v.src = v.dataset.src; v.play().then(() => c.classList.add('playing')).catch(() => {}); }
+    else { v.pause(); c.classList.remove('playing'); }
+  };
+  if (RM) return;
+  if (G){
+    cards.forEach((c,i) => {
+      const next = cards[i+1];
+      ScrollTrigger.create({ trigger:c, start:'top 65%', endTrigger:next || c, end: next ? 'top 45%' : 'bottom 20%',
+        onToggle: self => play(c, self.isActive) });
+    });
+    gsap.matchMedia().add('(min-width: 961px)', () => {
+      cards.slice(0,-1).forEach((c,i) => {
+        gsap.to(c, { scale:.92, filter:'brightness(.5)', ease:'none',
+          scrollTrigger:{ trigger:cards[i+1], start:'top 55%', end:'top 12%', scrub:true } });
+      });
+    });
+  } else {
+    const io = new IntersectionObserver(es => es.forEach(en => play(en.target, en.isIntersecting)), { threshold:.6 });
+    cards.forEach(c => io.observe(c));
   }
 })();
 </script>
