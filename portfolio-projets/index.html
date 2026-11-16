@@ -501,6 +501,51 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
 .pl-quote em{color:var(--lime)}
 .pl-c,.pl-skip,.pl-quote{opacity:0}
 @media (max-width:560px){.pl-row{left:1rem;right:1rem}.pl-c{font-size:.58rem}.pl-skip{display:none}.pl-bottom{flex-direction:column;align-items:flex-start;gap:.5rem}.pl-quote{top:12vh}}
+/* ============ EXPERTISES EN CARTES ============ */
+.exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1rem}
+.exp-card{display:flex;flex-direction:column;gap:1rem;padding:2rem 2rem 1.8rem;border:1px solid rgba(241,235,221,.12);border-radius:12px;background:rgba(241,235,221,.03);transition:border-color .35s,background .35s,transform .45s var(--ease)}
+.exp-card:hover{border-color:rgba(200,245,66,.45);background:rgba(241,235,221,.05);transform:translateY(-4px)}
+.ec-head{display:flex;align-items:baseline;gap:1rem}
+.ec-num{font-family:var(--serif);font-style:italic;font-weight:300;font-size:1.6rem;line-height:1;color:var(--lime);flex:none}
+.exp-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.2;color:var(--creme);margin:0;text-wrap:balance}
+.ec-lead{font-size:1rem;line-height:1.6;color:var(--creme)}
+.ec-text{font-size:.93rem;line-height:1.65;color:var(--gris-clair)}
+.ec-foot{margin-top:auto;padding-top:1.2rem;border-top:1px solid rgba(241,235,221,.1);display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+.ec-label{font-size:.78rem;font-weight:500;color:var(--gris-clair)}
+.exp-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem}
+.exp-card li{font-size:.8rem;color:var(--creme);border:1px solid rgba(241,235,221,.2);border-radius:100px;padding:.3rem .8rem}
+@media (max-width:960px){.exp-grid{grid-template-columns:1fr}.exp-card{padding:1.6rem 1.4rem}}
+/* ============ PROJETS : « LA RÉCOLTE », PANNEAUX EMPILÉS ============ */
+.works-grid.harvest{display:flex;flex-direction:column;gap:7vh;perspective:none}
+.harvest .card{position:sticky;top:calc(9vh + var(--i,0)*18px);grid-column:auto!important;margin-top:0!important;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:3rem;align-items:center;padding:2.6rem;min-height:min(76vh,600px);background:var(--noir);color:var(--creme);border:1px solid rgba(241,235,221,.08);border-radius:18px;box-shadow:0 40px 80px -40px rgba(17,17,16,.55);transform-origin:50% 0;transform-style:flat}
+.harvest .card-body{order:-1;padding:0;transform:none;min-width:0}
+.harvest .card-visual{transform:none;aspect-ratio:16/9;border:1px solid rgba(241,235,221,.1);border-radius:10px;max-width:100%}
+.harvest .card-visual .layers{inset:0}
+.harvest .card:hover .card-visual svg{transform:none}
+.harvest .card-play{display:none}
+.harvest .card-idx{display:block;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(2.6rem,4vw,3.6rem);line-height:1;color:var(--lime);margin-bottom:1.4rem}
+.harvest .card-idx i{font-family:var(--sans);font-style:normal;font-size:.95rem;color:var(--gris-clair)}
+.harvest .card-cat{color:var(--lime)}
+.harvest .card h3,.harvest .card:hover h3{color:var(--creme);font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.15;text-wrap:balance}
+.harvest .card p{color:var(--gris-clair);font-size:.95rem}
+.harvest .card .stack{color:var(--gris-clair);font-family:var(--sans);font-size:.85rem;letter-spacing:0}
+.harvest .card .case-link{color:var(--creme);margin-top:1.6rem}
+.harvest .card .case-link:hover{color:var(--lime)}
+.harvest .card .case-link:focus-visible{outline-color:var(--lime)}
+@media (max-width:960px){
+  .works-grid.harvest{gap:2rem}
+  .harvest .card{position:relative;top:auto;grid-template-columns:1fr;gap:1.4rem;padding:1.3rem 1.3rem 1.6rem;min-height:0}
+  .harvest .card-body{order:0}
+  .harvest .card-idx{font-size:2.2rem;margin-bottom:.8rem}
+}
+/* Lien vers un projet en ligne */
+.card-links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:1.6rem}
+.harvest .card .card-links .case-link{margin-top:0}
+.site-link{font-size:.92rem;font-weight:600;color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(200,245,66,.45);padding-bottom:.1rem;transition:border-color .3s}
+.site-link:hover{border-color:var(--lime)}
+.site-link:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.cm-site{display:inline-flex;align-items:center;gap:.4rem;margin-left:.8rem;font-size:.85rem;font-weight:600;color:var(--bordeaux);text-decoration:underline;text-underline-offset:.25em}
+.cm-site:hover{color:var(--noir)}
 </style>
 </head>
 <body>
@@ -613,41 +658,31 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
     <p class="meta" data-fade>02 — Expertises</p>
     <h2 class="title" data-split>De la vision à <em>l'exécution.</em></h2>
 
-    <div class="exp-row" data-fade>
-      <div class="exp-num">01</div>
-      <div>
-        <h3>Intelligence artificielle &amp; automatisation<span>ia générative · agents · rag · workflows</span></h3>
-        <p>IA générative, conception d'agents IA, RAG, orchestration de workflows, intégration d'API et prototypage de solutions IA.</p>
-        <p class="exp-out">Outils : Google AI Studio · LangChain · LangGraph · n8n · API de modèles IA</p>
-      </div>
-      <p>De la définition du cas d'usage au prototype fonctionnel : intégration de modèles (OpenAI, Claude, Gemini, Together AI), systèmes RAG avec bases vectorielles, agents orchestrés et évaluation continue des réponses.</p>
-    </div>
-    <div class="exp-row" data-fade>
-      <div class="exp-num">02</div>
-      <div>
-        <h3>Marketing digital &amp; CRM<span>seo · sem · automation · crm</span></h3>
-        <p>SEO, SEM, optimisation de la visibilité en ligne, automatisation marketing et gestion de la relation client.</p>
-        <p class="exp-out">Outils : Brevo · Zoho CRM · Google Search Console · Analytics</p>
-      </div>
-      <p>Stratégie de visibilité, campagnes et parcours automatisés, segmentation et gestion des contacts : le marketing comme levier mesurable de la croissance.</p>
-    </div>
-    <div class="exp-row" data-fade>
-      <div class="exp-num">03</div>
-      <div>
-        <h3>Analyse financière &amp; pilotage de la performance<span>coûts · budget · rentabilité · kpi</span></h3>
-        <p>Analyse des coûts, suivi budgétaire, analyse de rentabilité, indicateurs financiers et aide à la décision.</p>
-        <p class="exp-out">Outils : Tableau · MS Excel · indicateurs de pilotage</p>
-      </div>
-      <p>Lire les chiffres pour décider : construction de tableaux de bord, suivi des écarts et traduction des données financières en actions concrètes pour les équipes.</p>
-    </div>
-    <div class="exp-row" data-fade>
-      <div class="exp-num">04</div>
-      <div>
-        <h3>Management &amp; coordination des équipes<span>équipes · parties prenantes · objectifs</span></h3>
-        <p>Management du personnel, coordination d'équipes pluridisciplinaires, répartition des tâches, suivi des objectifs et gestion des parties prenantes.</p>
-        <p class="exp-out">Outils : Jira · MS Project · Trello · Agile / Scrum</p>
-      </div>
-      <p>Cadrer, répartir, synchroniser : faire converger des profils différents vers un objectif commun, avec des rituels clairs et un suivi transparent des livrables.</p>
+    <div class="exp-grid">
+      <article class="exp-card" data-fade>
+        <div class="ec-head"><span class="ec-num">01</span><h3>Intelligence artificielle &amp; automatisation</h3></div>
+        <p class="ec-lead">IA générative, conception d'agents IA, RAG, orchestration de workflows, intégration d'API et prototypage de solutions IA.</p>
+        <p class="ec-text">De la définition du cas d'usage au prototype fonctionnel : intégration de modèles (OpenAI, Claude, Gemini, Together AI), systèmes RAG avec bases vectorielles, agents orchestrés et évaluation continue des réponses.</p>
+        <div class="ec-foot"><span class="ec-label">Outils</span><ul><li>Google AI Studio</li><li>LangChain</li><li>LangGraph</li><li>n8n</li><li>API de modèles IA</li></ul></div>
+      </article>
+      <article class="exp-card" data-fade>
+        <div class="ec-head"><span class="ec-num">02</span><h3>Marketing digital &amp; CRM</h3></div>
+        <p class="ec-lead">SEO, SEM, optimisation de la visibilité en ligne, automatisation marketing et gestion de la relation client.</p>
+        <p class="ec-text">Stratégie de visibilité, campagnes et parcours automatisés, segmentation et gestion des contacts : le marketing comme levier mesurable de la croissance.</p>
+        <div class="ec-foot"><span class="ec-label">Outils</span><ul><li>Brevo</li><li>Zoho CRM</li><li>Google Search Console</li><li>Analytics</li></ul></div>
+      </article>
+      <article class="exp-card" data-fade>
+        <div class="ec-head"><span class="ec-num">03</span><h3>Analyse financière &amp; pilotage de la performance</h3></div>
+        <p class="ec-lead">Analyse des coûts, suivi budgétaire, analyse de rentabilité, indicateurs financiers et aide à la décision.</p>
+        <p class="ec-text">Lire les chiffres pour décider : construction de tableaux de bord, suivi des écarts et traduction des données financières en actions concrètes pour les équipes.</p>
+        <div class="ec-foot"><span class="ec-label">Outils</span><ul><li>Tableau</li><li>MS Excel</li><li>indicateurs de pilotage</li></ul></div>
+      </article>
+      <article class="exp-card" data-fade>
+        <div class="ec-head"><span class="ec-num">04</span><h3>Management &amp; coordination des équipes</h3></div>
+        <p class="ec-lead">Management du personnel, coordination d'équipes pluridisciplinaires, répartition des tâches, suivi des objectifs et gestion des parties prenantes.</p>
+        <p class="ec-text">Cadrer, répartir, synchroniser : faire converger des profils différents vers un objectif commun, avec des rituels clairs et un suivi transparent des livrables.</p>
+        <div class="ec-foot"><span class="ec-label">Outils</span><ul><li>Jira</li><li>MS Project</li><li>Trello</li><li>Agile / Scrum</li></ul></div>
+      </article>
     </div>
 
     <div class="ai-detail" data-fade>
@@ -662,9 +697,6 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
       <p class="ai-approche"><b>Approche projet :</b> identifier le besoin métier, cadrer le cas d'usage, concevoir une solution, réaliser un prototype et évaluer sa pertinence avant son industrialisation.</p>
     </div>
 
-    <p class="exp-tools" data-fade aria-label="Outils">
-      <span>Python</span><span class="sep">·</span><span>SQL</span><span class="sep">·</span><span>LangChain</span><span class="sep">·</span><span>LangGraph</span><span class="sep">·</span><span>LangSmith</span><span class="sep">·</span><span>n8n</span><span class="sep">·</span><span>Ollama</span><span class="sep">·</span><span>vLLM</span><span class="sep">·</span><span>Google AI Studio</span><span class="sep">·</span><span>Brevo</span><span class="sep">·</span><span>Zoho CRM</span><span class="sep">·</span><span>Jira</span><span class="sep">·</span><span>MS Project</span><span class="sep">·</span><span>Tableau</span>
-    </p>
   </div>
 </section>
 
@@ -747,7 +779,7 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
       <h2 class="title" data-split style="margin-bottom:0">Des idées, des systèmes, <em>des solutions.</em></h2>
       <p class="works-sub" data-fade>Chaque projet commence par une problématique. Mon travail consiste à la comprendre, à concevoir une réponse et à organiser sa réalisation.</p>
     </div>
-    <div class="filters" data-fade role="group" aria-label="Filtrer les projets">
+    <div class="filters" style="display:none" role="group" aria-label="Filtrer les projets">
       <button class="filter-btn active" data-filter="all" data-cursor>Tous les projets</button>
       <button class="filter-btn" data-filter="erp" data-cursor>Digital &amp; ERP</button>
       <button class="filter-btn" data-filter="ai" data-cursor>IA &amp; Agents</button>
@@ -755,8 +787,8 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
       <button class="filter-btn" data-filter="data" data-cursor>Data &amp; Pilotage</button>
     </div>
 
-    <div class="works-grid" id="worksGrid">
-      <article class="card has-video" data-cat="erp ai" data-case="notarius" data-tilt data-cursor-view>
+    <div class="works-grid harvest" id="worksGrid">
+      <article class="card has-video" data-cat="erp ai" data-case="notarius" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
             <img class="card-poster" src="assets/notarius.jpg" alt="Tableau de bord de Notarius, plateforme pour études notariales" loading="lazy">
@@ -766,6 +798,7 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
           <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
+          <span class="card-idx">01<i> / 05</i></span>
           <span class="card-cat">Digital &amp; ERP · IA &amp; Agents</span>
           <h3>Notarius — Le hub numérique de l'écosystème notarial</h3>
           <p>Conception et POC d'une plateforme notariale : archivage IA des registres papier, recherche d'actes par nom en moins de 10 secondes, relances clients en un clic — IA 100 % locale, confidentielle par conception.</p>
@@ -774,25 +807,26 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
         </div>
       </article>
 
-      <article class="card has-video" data-cat="erp ai" data-case="orbus" data-tilt data-cursor-view>
+      <article class="card has-video" data-cat="erp ai" data-case="orbus" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
-            <img class="card-poster" src="assets/orbus-transit.jpg" alt="Tableau de bord d'Orbus Transit : dossiers, marge et trésorerie en temps réel" loading="lazy">
+            <img class="card-poster" src="assets/orbus-transit.jpg" alt="Tableau de bord de Transit Suite : dossiers, marge et trésorerie en temps réel" loading="lazy">
             <video class="card-video" data-src="assets/orbus-transit.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
           <span class="card-status"><i></i>En production</span>
           <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
+          <span class="card-idx">02<i> / 05</i></span>
           <span class="card-cat">Digital &amp; ERP · IA &amp; Agents — Gainde 2000</span>
-          <h3>Orbus Transit — La plateforme unique du transitaire</h3>
+          <h3>Transit Suite — La plateforme unique du transitaire</h3>
           <p>Product Owner en prestation pour Gainde 2000 : un dossier unique, de la cotation à l'encaissement, interconnecté à GAINDE, Orbus Prédédouanement et Orbus Infinity. Assistant IA pour le classement tarifaire et les devis.</p>
           <p class="stack">Angular · Spring Boot · PostgreSQL · Assistant IA (PIC / TEC)</p>
-          <button type="button" class="case-link" data-case="orbus">Lire l'étude de cas <span class="arr">→</span></button>
+          <div class="card-links"><button type="button" class="case-link" data-case="orbus">Lire l'étude de cas <span class="arr">→</span></button><a class="site-link" href="https://transitsuite.gainde2000.sn" target="_blank" rel="noopener">Voir le site en ligne <span aria-hidden="true">↗</span></a></div>
         </div>
       </article>
 
-      <article class="card has-video" data-cat="ai data" data-case="gus" data-tilt data-cursor-view>
+      <article class="card has-video" data-cat="ai data" data-case="gus" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
             <img class="card-poster" src="assets/helpdesk-gus.jpg" alt="Tableau de bord KPI de Helpdesk GUS, assistant IA du support" loading="lazy">
@@ -802,6 +836,7 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
           <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
+          <span class="card-idx">03<i> / 05</i></span>
           <span class="card-cat">IA &amp; Agents · Data &amp; Pilotage</span>
           <h3>Helpdesk GUS — L'assistant IA qui n'invente rien</h3>
           <p>Conçu et réalisé en solo pour le Guichet Unique et Services : RAG hybride validé par 118 tests, parcours client WhatsApp et Telegram, tickets Odoo complets et tableau de bord de pilotage de la qualité.</p>
@@ -810,7 +845,7 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
         </div>
       </article>
 
-      <article class="card has-video" data-cat="cyber ai" data-case="cyber" data-tilt data-cursor-view>
+      <article class="card has-video" data-cat="cyber ai" data-case="cyber" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
             <img class="card-poster" src="assets/cybersecurite.jpg" alt="Architecture multi-agents LangGraph de la plateforme d'audit de sécurité" loading="lazy">
@@ -820,6 +855,7 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
           <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
+          <span class="card-idx">04<i> / 05</i></span>
           <span class="card-cat">Cybersécurité · IA &amp; Agents</span>
           <h3>Agents IA autonomes pour l'audit de sécurité</h3>
           <p>Quatre agents spécialisés orchestrés par LangGraph, de la cartographie à la confirmation des failles. Autonome, mais toujours sous contrôle : exécuteur déterministe, plan scellé cryptographiquement et validation humaine.</p>
@@ -828,7 +864,7 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
         </div>
       </article>
 
-      <article class="card has-video" data-cat="erp ai" data-case="senova" data-tilt data-cursor-view>
+      <article class="card has-video" data-cat="erp ai" data-case="senova" data-cursor-view>
         <div class="card-visual">
           <div class="layers">
             <img class="card-poster" src="assets/senova.jpg" alt="Massamba, l'assistant comptable IA de Senova 360 : relevé analysé et rapprochement validé" loading="lazy">
@@ -838,6 +874,7 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
           <span class="card-play"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M3 1.5v9l7-4.5z" fill="currentColor"/></svg>Démo</span>
         </div>
         <div class="card-body">
+          <span class="card-idx">05<i> / 05</i></span>
           <span class="card-cat">SaaS B2B · ERP &amp; Finance · IA &amp; Agents</span>
           <h3>Senova 360 — L'ERP SaaS multi-entités pour l'Afrique de l'Ouest et centrale</h3>
           <p>Chef de projet produit (3 développeurs + 1 ingénieur cybersécurité) : chaque document génère son écriture SYSCOHADA, assistants IA Massamba (comptable) et Ibrahima (stock, en français et wolof), isolation multi-tenant prouvée par plus de 2 000 tests.</p>
@@ -1271,7 +1308,8 @@ const CASES = {
   },
   orbus: {
     cat: 'Digital & ERP · IA & Agents',
-    title: 'Orbus Transit — La plateforme unique du transitaire',
+    title: 'Transit Suite — La plateforme unique du transitaire',
+    site: 'https://transitsuite.gainde2000.sn',
     status: 'En production',
     context: 'Product Owner en prestation pour Gainde 2000, opérateur du guichet unique du commerce extérieur sénégalais · Spécifications fonctionnelles, vision produit et POC',
     video: 'assets/orbus-transit.mp4', poster: 'assets/orbus-transit.jpg',
@@ -1389,6 +1427,7 @@ function buildCase(c) {
     <h3 class="cm-title" id="cmTitle">${c.title}</h3>
     ${c.context ? `<p class="cm-context">${c.context}</p>` : ''}
     <span class="cm-badge">${c.status}</span>
+    ${c.site ? `<a class="cm-site" href="${c.site}" target="_blank" rel="noopener">Voir le site en ligne <span aria-hidden="true">↗</span></a>` : ''}
     ${c.video ? `<video class="cm-video" src="${c.video}" ${c.poster ? `poster="${c.poster}"` : ''} controls autoplay muted playsinline preload="metadata"></video>` : ''}
     ${c.stats ? `<div class="cm-stats">${c.stats.map(s => `<div class="cm-stat"><span class="n">${s[0]}</span><span class="l">${s[1]}</span></div>`).join('')}</div>` : ''}
     <div class="cm-sec"><h4>Le problème</h4><p>${c.problem}</p></div>
@@ -1467,7 +1506,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- Vidéo en boucle au survol des cartes ---------- */
-if (FINE && !REDUCED) {
+if (FINE && !REDUCED && !document.querySelector('.works-grid.harvest')) {
   document.querySelectorAll('.card.has-video').forEach(card => {
     const v = card.querySelector('.card-video');
     card.addEventListener('pointerenter', () => {
@@ -2088,6 +2127,38 @@ document.getElementById('toTop').addEventListener('click', () => {
         c.style.transform=`translateY(-6px) rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg)`;});
       c.addEventListener('pointerleave',()=>{c.style.transform='';});
     });
+  }
+})();
+</script>
+<script>
+/* « La récolte » : le panneau au premier plan lit sa démo, ceux du dessous reculent */
+(function(){
+  const grid = document.querySelector('.works-grid.harvest'); if (!grid) return;
+  const cards = [...grid.querySelectorAll('.card')];
+  cards.forEach((c,i) => c.style.setProperty('--i', i));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  const play = (c,on) => {
+    const v = c.querySelector('.card-video'); if (!v) return;
+    if (on){ if (!v.src) v.src = v.dataset.src; v.play().then(() => c.classList.add('playing')).catch(() => {}); }
+    else { v.pause(); c.classList.remove('playing'); }
+  };
+  if (RM) return;
+  if (G){
+    cards.forEach((c,i) => {
+      const next = cards[i+1];
+      ScrollTrigger.create({ trigger:c, start:'top 65%', endTrigger:next || c, end: next ? 'top 45%' : 'bottom 20%',
+        onToggle: self => play(c, self.isActive) });
+    });
+    gsap.matchMedia().add('(min-width: 961px)', () => {
+      cards.slice(0,-1).forEach((c,i) => {
+        gsap.to(c, { scale:.92, filter:'brightness(.5)', ease:'none',
+          scrollTrigger:{ trigger:cards[i+1], start:'top 55%', end:'top 12%', scrub:true } });
+      });
+    });
+  } else {
+    const io = new IntersectionObserver(es => es.forEach(en => play(en.target, en.isIntersecting)), { threshold:.6 });
+    cards.forEach(c => io.observe(c));
   }
 })();
 </script>

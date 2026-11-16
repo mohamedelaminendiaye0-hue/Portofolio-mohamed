@@ -453,6 +453,20 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
 .pl-quote em{color:var(--lime)}
 .pl-c,.pl-skip,.pl-quote{opacity:0}
 @media (max-width:560px){.pl-row{left:1rem;right:1rem}.pl-c{font-size:.58rem}.pl-skip{display:none}.pl-bottom{flex-direction:column;align-items:flex-start;gap:.5rem}.pl-quote{top:12vh}}
+/* ============ EXPERTISES EN CARTES ============ */
+.exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1rem}
+.exp-card{display:flex;flex-direction:column;gap:1rem;padding:2rem 2rem 1.8rem;border:1px solid rgba(241,235,221,.12);border-radius:12px;background:rgba(241,235,221,.03);transition:border-color .35s,background .35s,transform .45s var(--ease)}
+.exp-card:hover{border-color:rgba(200,245,66,.45);background:rgba(241,235,221,.05);transform:translateY(-4px)}
+.ec-head{display:flex;align-items:baseline;gap:1rem}
+.ec-num{font-family:var(--serif);font-style:italic;font-weight:300;font-size:1.6rem;line-height:1;color:var(--lime);flex:none}
+.exp-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,1.9vw,1.6rem);line-height:1.2;color:var(--creme);margin:0;text-wrap:balance}
+.ec-lead{font-size:1rem;line-height:1.6;color:var(--creme)}
+.ec-text{font-size:.93rem;line-height:1.65;color:var(--gris-clair)}
+.ec-foot{margin-top:auto;padding-top:1.2rem;border-top:1px solid rgba(241,235,221,.1);display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
+.ec-label{font-size:.78rem;font-weight:500;color:var(--gris-clair)}
+.exp-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem}
+.exp-card li{font-size:.8rem;color:var(--creme);border:1px solid rgba(241,235,221,.2);border-radius:100px;padding:.3rem .8rem}
+@media (max-width:960px){.exp-grid{grid-template-columns:1fr}.exp-card{padding:1.6rem 1.4rem}}
 </style>
 </head>
 <body>
@@ -565,41 +579,31 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
     <p class="meta" data-fade>02 — Expertises</p>
     <h2 class="title" data-split>De la vision à <em>l'exécution.</em></h2>
 
-    <div class="exp-row" data-fade>
-      <div class="exp-num">01</div>
-      <div>
-        <h3>Intelligence artificielle &amp; automatisation<span>ia générative · agents · rag · workflows</span></h3>
-        <p>IA générative, conception d'agents IA, RAG, orchestration de workflows, intégration d'API et prototypage de solutions IA.</p>
-        <p class="exp-out">Outils : Google AI Studio · LangChain · LangGraph · n8n · API de modèles IA</p>
-      </div>
-      <p>De la définition du cas d'usage au prototype fonctionnel : intégration de modèles (OpenAI, Claude, Gemini, Together AI), systèmes RAG avec bases vectorielles, agents orchestrés et évaluation continue des réponses.</p>
-    </div>
-    <div class="exp-row" data-fade>
-      <div class="exp-num">02</div>
-      <div>
-        <h3>Marketing digital &amp; CRM<span>seo · sem · automation · crm</span></h3>
-        <p>SEO, SEM, optimisation de la visibilité en ligne, automatisation marketing et gestion de la relation client.</p>
-        <p class="exp-out">Outils : Brevo · Zoho CRM · Google Search Console · Analytics</p>
-      </div>
-      <p>Stratégie de visibilité, campagnes et parcours automatisés, segmentation et gestion des contacts : le marketing comme levier mesurable de la croissance.</p>
-    </div>
-    <div class="exp-row" data-fade>
-      <div class="exp-num">03</div>
-      <div>
-        <h3>Analyse financière &amp; pilotage de la performance<span>coûts · budget · rentabilité · kpi</span></h3>
-        <p>Analyse des coûts, suivi budgétaire, analyse de rentabilité, indicateurs financiers et aide à la décision.</p>
-        <p class="exp-out">Outils : Tableau · MS Excel · indicateurs de pilotage</p>
-      </div>
-      <p>Lire les chiffres pour décider : construction de tableaux de bord, suivi des écarts et traduction des données financières en actions concrètes pour les équipes.</p>
-    </div>
-    <div class="exp-row" data-fade>
-      <div class="exp-num">04</div>
-      <div>
-        <h3>Management &amp; coordination des équipes<span>équipes · parties prenantes · objectifs</span></h3>
-        <p>Management du personnel, coordination d'équipes pluridisciplinaires, répartition des tâches, suivi des objectifs et gestion des parties prenantes.</p>
-        <p class="exp-out">Outils : Jira · MS Project · Trello · Agile / Scrum</p>
-      </div>
-      <p>Cadrer, répartir, synchroniser : faire converger des profils différents vers un objectif commun, avec des rituels clairs et un suivi transparent des livrables.</p>
+    <div class="exp-grid">
+      <article class="exp-card" data-fade>
+        <div class="ec-head"><span class="ec-num">01</span><h3>Intelligence artificielle &amp; automatisation</h3></div>
+        <p class="ec-lead">IA générative, conception d'agents IA, RAG, orchestration de workflows, intégration d'API et prototypage de solutions IA.</p>
+        <p class="ec-text">De la définition du cas d'usage au prototype fonctionnel : intégration de modèles (OpenAI, Claude, Gemini, Together AI), systèmes RAG avec bases vectorielles, agents orchestrés et évaluation continue des réponses.</p>
+        <div class="ec-foot"><span class="ec-label">Outils</span><ul><li>Google AI Studio</li><li>LangChain</li><li>LangGraph</li><li>n8n</li><li>API de modèles IA</li></ul></div>
+      </article>
+      <article class="exp-card" data-fade>
+        <div class="ec-head"><span class="ec-num">02</span><h3>Marketing digital &amp; CRM</h3></div>
+        <p class="ec-lead">SEO, SEM, optimisation de la visibilité en ligne, automatisation marketing et gestion de la relation client.</p>
+        <p class="ec-text">Stratégie de visibilité, campagnes et parcours automatisés, segmentation et gestion des contacts : le marketing comme levier mesurable de la croissance.</p>
+        <div class="ec-foot"><span class="ec-label">Outils</span><ul><li>Brevo</li><li>Zoho CRM</li><li>Google Search Console</li><li>Analytics</li></ul></div>
+      </article>
+      <article class="exp-card" data-fade>
+        <div class="ec-head"><span class="ec-num">03</span><h3>Analyse financière &amp; pilotage de la performance</h3></div>
+        <p class="ec-lead">Analyse des coûts, suivi budgétaire, analyse de rentabilité, indicateurs financiers et aide à la décision.</p>
+        <p class="ec-text">Lire les chiffres pour décider : construction de tableaux de bord, suivi des écarts et traduction des données financières en actions concrètes pour les équipes.</p>
+        <div class="ec-foot"><span class="ec-label">Outils</span><ul><li>Tableau</li><li>MS Excel</li><li>indicateurs de pilotage</li></ul></div>
+      </article>
+      <article class="exp-card" data-fade>
+        <div class="ec-head"><span class="ec-num">04</span><h3>Management &amp; coordination des équipes</h3></div>
+        <p class="ec-lead">Management du personnel, coordination d'équipes pluridisciplinaires, répartition des tâches, suivi des objectifs et gestion des parties prenantes.</p>
+        <p class="ec-text">Cadrer, répartir, synchroniser : faire converger des profils différents vers un objectif commun, avec des rituels clairs et un suivi transparent des livrables.</p>
+        <div class="ec-foot"><span class="ec-label">Outils</span><ul><li>Jira</li><li>MS Project</li><li>Trello</li><li>Agile / Scrum</li></ul></div>
+      </article>
     </div>
 
     <div class="ai-detail" data-fade>
@@ -614,9 +618,6 @@ footer{background:var(--noir);color:var(--gris-clair);padding:0;position:relativ
       <p class="ai-approche"><b>Approche projet :</b> identifier le besoin métier, cadrer le cas d'usage, concevoir une solution, réaliser un prototype et évaluer sa pertinence avant son industrialisation.</p>
     </div>
 
-    <p class="exp-tools" data-fade aria-label="Outils">
-      <span>Python</span><span class="sep">·</span><span>SQL</span><span class="sep">·</span><span>LangChain</span><span class="sep">·</span><span>LangGraph</span><span class="sep">·</span><span>LangSmith</span><span class="sep">·</span><span>n8n</span><span class="sep">·</span><span>Ollama</span><span class="sep">·</span><span>vLLM</span><span class="sep">·</span><span>Google AI Studio</span><span class="sep">·</span><span>Brevo</span><span class="sep">·</span><span>Zoho CRM</span><span class="sep">·</span><span>Jira</span><span class="sep">·</span><span>MS Project</span><span class="sep">·</span><span>Tableau</span>
-    </p>
   </div>
 </section>
 
