@@ -1048,9 +1048,32 @@ window.I18N = {"html": {"« Toute récolte commence par une <em>graine</em>. »"
 (function(){
   let q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch(e) {}
   let saved = null; try { saved = localStorage.getItem('lang'); } catch(e) {}
-  let L = q || saved || ((navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr');
+  // Pays francophones (langue officielle ou très répandue, DOM-TOM compris) : français ; partout ailleurs : anglais
+  const FRANCO = ['FR','BE','CH','LU','MC','SN','CI','ML','BF','NE','TG','BJ','GN','CM','GA','CG','CD','CF','TD','GQ','MG','DJ','KM','RW','BI','SC','MU','HT','VU','MA','DZ','TN','MR','LB','RE','GP','MQ','GF','YT','PM','NC','PF','WF','BL','MF'];
+  const browser = (navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  let geo = null; try { const g = JSON.parse(localStorage.getItem('geoLang') || 'null'); if (g && Date.now() - g.t < 30 * 864e5) geo = g.l; } catch(e) {}
+  // Priorité : lien ?lang= > choix du bouton FR / EN > pays de l'IP (mémorisé 30 jours) > langue du navigateur
+  let L = q || saved || geo || browser;
   L = L === 'en' ? 'en' : 'fr';
   if (q) { try { localStorage.setItem('lang', L); } catch(e) {} }
+  if (!q && !saved && !geo && window.fetch) {
+    // Première visite : on demande le pays de l'IP, puis on recharge si la langue doit changer
+    const decide = cc => {
+      cc = String(cc || '').toUpperCase(); if (!/^[A-Z]{2}$/.test(cc)) return;
+      const l = cc === 'CA' ? browser : (FRANCO.indexOf(cc) >= 0 ? 'fr' : 'en');
+      try { localStorage.setItem('geoLang', JSON.stringify({ l, t: Date.now() })); } catch(e) {}
+      if (l !== window.LANG) location.reload();
+    };
+    const ask = (url, pick) => {
+      const c = window.AbortController ? new AbortController() : null;
+      const tm = setTimeout(() => c && c.abort(), 2500);
+      return fetch(url, { cache:'no-store', signal: c ? c.signal : undefined })
+        .then(r => r.ok ? r.json() : Promise.reject()).then(pick).finally(() => clearTimeout(tm));
+    };
+    ask('https://get.geojs.io/v1/ip/country.json', j => j.country)
+      .catch(() => ask('https://ipapi.co/json/', j => j.country_code))
+      .then(decide).catch(() => {});
+  }
   window.LANG = L;
   window.tr = (fr, en) => L === 'en' ? en : fr;
   document.documentElement.lang = L;
